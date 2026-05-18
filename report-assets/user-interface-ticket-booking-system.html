@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Interface of Ticket Booking System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      color: #12213f;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .figure {
+      width: 1120px;
+      padding: 26px 0 20px;
+      background: #ffffff;
+    }
+
+    .screenshot {
+      width: 1000px;
+      height: 520px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #d9e2f0;
+      border-radius: 2px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(37, 99, 235, 0.16), transparent 30%),
+        radial-gradient(circle at 15% 82%, rgba(20, 184, 166, 0.14), transparent 28%),
+        linear-gradient(135deg, #ffffff 0%, #f4f8ff 52%, #edf6ff 100%);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .topbar {
+      height: 64px;
+      margin: 24px auto 0;
+      width: 910px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border: 1px solid rgba(37, 99, 235, 0.1);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 14px 44px rgba(30, 64, 175, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #14b8a6);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      gap: 34px;
+      color: #53657e;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .hero {
+      width: 910px;
+      height: 398px;
+      margin: 14px auto 0;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      color: #12213f;
+      font-size: 48px;
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .copy {
+      width: 430px;
+      margin: 0 0 18px;
+      color: #53657e;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .notice {
+      width: 420px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .action {
+      min-width: 118px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.24);
+    }
+
+    .secondary {
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      background: #ffffff;
+      color: #2563eb;
+    }
+
+    .laptop {
+      width: 455px;
+      justify-self: end;
+    }
+
+    .lid {
+      padding: 12px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(145deg, #0f172a, #1e2c4f);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+      transform: rotateY(-7deg) rotateX(3deg);
+    }
+
+    .screen {
+      position: relative;
+      height: 278px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.42)),
+        linear-gradient(135deg, #2563eb, #14b8a6);
+      color: #ffffff;
+    }
+
+    .dash {
+      position: absolute;
+      inset: 20px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+    }
+
+    .dash-header,
+    .stat,
+    .event-panel {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    }
+
+    .dash-header {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .live {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      min-height: 70px;
+      padding: 10px;
+    }
+
+    .stat span,
+    .event-panel span {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .event-panel {
+      align-self: end;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 72px;
+      padding: 14px;
+    }
+
+    .event-panel strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 15px;
+    }
+
+    .book {
+      min-width: 72px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .base {
+      width: 86%;
+      height: 18px;
+      margin: -1px auto 0;
+      border-radius: 0 0 24px 24px;
+      background: linear-gradient(180deg, #dbe5f4, #9fb0ca);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    .caption {
+      margin-top: 28px;
+      text-align: center;
+      color: #000000;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <figure class="figure">
+    <div class="screenshot">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">TB</span>
+          <span>Department Event</span>
+        </div>
+        <div class="nav">
+          <span>Home</span>
+          <span>Features</span>
+          <span>About</span>
+          <span>Contact</span>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Welcome to Department Events</p>
+          <h1>Ticket Booking of an Internal Department Event</h1>
+          <p class="copy">
+            A modern college event ticket booking portal where students can sign in,
+            view department programs, reserve seats, and confirm passes with ease.
+          </p>
+          <div class="notice">Live seat tracking for department events</div>
+          <div class="actions">
+            <div class="action primary">Sign In</div>
+            <div class="action secondary">Sign Up</div>
+          </div>
+        </div>
+
+        <div class="laptop">
+          <div class="lid">
+            <div class="screen">
+              <div class="dash">
+                <div class="dash-header">
+                  <span>Department Event Dashboard</span>
+                  <span class="live">Live</span>
+                </div>
+                <div class="stats">
+                  <div class="stat"><span>Total Seats</span><strong>100</strong></div>
+                  <div class="stat"><span>Booked</span><strong>03</strong></div>
+                  <div class="stat"><span>Remaining</span><strong>97</strong></div>
+                </div>
+                <div class="event-panel">
+                  <div>
+                    <span>Internal Department Event</span>
+                    <strong>Alumni Interaction Meet</strong>
+                  </div>
+                  <div class="book">Book</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="base"></div>
+        </div>
+      </section>
+    </div>
+    <figcaption class="caption">Figure 5.1: User Interface of Ticket Booking System</figcaption>
+  </figure>
+</body>
+</html>

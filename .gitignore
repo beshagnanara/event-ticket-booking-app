@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+npm-debug.log*
+*.log
+coverage/
+report-assets/edge-temp-profile/
+.DS_Store
+Thumbs.db
